@@ -1,0 +1,17 @@
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+:root { --primary:#6366f1; --primary-hover:#4f46e5; --bg:#fafafa; --surface:#fff; --text:#0a0a0a; --secondary:#6b6b6b; --muted:#9c9c9c; --border:#e8e8ec; --success:#10b981; --solid:#0a0a0a; --on-solid:#fff; --nav-bg:rgba(250,250,250,.88); --alt:#f1f1f3; --tag:#efeff2; --tag-text:#5f5f67; --rule:#f0f0f2; --dot:#c8c8ce; --code-surface:rgba(255,255,255,.94); --footer:#0a0a0a; --footer-text:#f7f7f7; font-family:'DM Sans',sans-serif; color:var(--text); background:var(--bg); font-synthesis:none; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:72px; }
+body { margin:0; min-width:320px; background:var(--bg); }
+button,a { font:inherit; }
+a { color:inherit; text-decoration:none; }
+button { color:inherit; }
+::selection { background:#e0e1ff; }
+:focus-visible { outline:2px solid var(--primary); outline-offset:3px; box-shadow:0 0 0 3px rgba(99,102,241,.12); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111214; --surface:#18191c; --text:#f4f4f5; --secondary:#b1b1b8; --muted:#8e8e98; --border:#2c2d33; --solid:#f4f4f5; --on-solid:#111214; --nav-bg:rgba(17,18,20,.88); --alt:#222328; --tag:#25262b; --tag-text:#c4c4ca; --rule:#292a30; --dot:#3b3c43; --code-surface:rgba(24,25,28,.94); color-scheme:dark; }
+  ::selection { background:#3c3e77; }
+}

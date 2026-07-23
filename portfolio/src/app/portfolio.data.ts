@@ -1,0 +1,55 @@
+export type Language = 'en' | 'fr';
+export interface Experience { id: string; company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }
+
+export const experiences: Record<Language, Experience[]> = {
+  en: [
+    { id: 'eib-2023', company: 'Davidson Luxembourg', client: 'European Investment Bank', role: 'Java EE Developer', period: 'Jan 2023 — Present', summary: 'Developing the EIB technical-assistance platform that centralizes data across advisory activities.', highlights: ['Integrated external banking interfaces and designed their response data models.', 'Built frontend and cross-application validation flows.', 'Maintained production integrity through SQL checks and log analysis.', 'Sustained 80%+ SonarQube coverage and managed Jenkins deployments.'], stack: ['Java 17', 'Oracle', 'Jenkins', 'Liquibase', 'OpenAPI', 'JUnit 5', 'JPA'] },
+    { id: 'ministry-economy-2022', company: 'Sogeti Luxembourg', client: 'Ministry of Economy', role: 'Full Stack Developer', period: 'Oct 2022 — Dec 2022', summary: 'Created aid-management modules supporting Luxembourg’s COVID and energy-crisis responses.', highlights: ['Delivered tailored modules for multiple aid types and user groups.', 'Deployed sprint releases and supported the production environment.'], stack: ['Java 8', 'Struts', 'JSP', 'Maven', 'GitLab', 'WebSphere 9'] },
+    { id: 'ministry-housing-2022', company: 'Sogeti Luxembourg', client: 'Ministry of Housing', role: 'Full Stack Developer', period: 'Apr 2022 — Oct 2022', summary: 'Built an affordable-housing registration platform connected to MyGuichet Luxembourg.', highlights: ['Created full-stack CRUD modules and external MyGuichet APIs.', 'Wrote integration and unit tests and validated across environments.', 'Investigated production logs and resolved live defects.'], stack: ['Java 8', 'JPA', 'Vue.js', 'JUnit 5', 'GitLab', 'WebSphere'] },
+    { id: 'bnp-2021', company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', role: 'Java EE Developer', period: 'Aug 2021 — Apr 2022', summary: 'Evolved internal and external credit-management tools in a production banking environment.', highlights: ['Delivered corrective maintenance and new credit-rate modules.', 'Improved credit-management procedures through code review.', 'Automated tested releases through Jenkins.'], stack: ['Java 8', 'JPA', 'GWT', 'Maven', 'Jenkins', 'JUnit 4', 'SonarQube'] },
+    { id: 'rne-2019', company: 'Think Tank Tunisia', client: 'National Business Registry', role: 'Full Stack Developer', period: 'Jul 2019 — Aug 2021', summary: 'Developed a national online business-registration platform from user stories to delivery.', highlights: ['Built the online registration module and documented APIs.', 'Designed the frontend architecture and responsive interface.', 'Implemented unit tests and secured services with JWT.'], stack: ['Java 8', 'Spring Boot', 'Spring Security', 'Angular 9', 'JWT', 'Swagger'] },
+  ],
+  fr: [
+    { id: 'eib-2023', company: 'Davidson Luxembourg', client: 'Banque Européenne d’Investissement', role: 'Développeur Java EE', period: 'Jan 2023 — Aujourd’hui', summary: 'Développement de la plateforme d’assistance technique de la BEI centralisant les activités de conseil.', highlights: ['Intégration d’interfaces bancaires externes et conception des modèles de réponse.', 'Création de validations frontend et inter-applications.', 'Contrôle de l’intégrité en production par scripts SQL et analyse de logs.', 'Couverture SonarQube supérieure à 80 % et déploiements Jenkins.'], stack: ['Java 17', 'Oracle', 'Jenkins', 'Liquibase', 'OpenAPI', 'JUnit 5', 'JPA'] },
+    { id: 'ministry-economy-2022', company: 'Sogeti Luxembourg', client: 'Ministère de l’Économie', role: 'Développeur Full Stack', period: 'Oct 2022 — Déc 2022', summary: 'Création de modules d’aides dans le cadre des crises sanitaire et énergétique.', highlights: ['Livraison de modules adaptés aux différents types d’aides.', 'Déploiement des versions de sprint et soutien de la production.'], stack: ['Java 8', 'Struts', 'JSP', 'Maven', 'GitLab', 'WebSphere 9'] },
+    { id: 'ministry-housing-2022', company: 'Sogeti Luxembourg', client: 'Ministère du Logement', role: 'Développeur Full Stack', period: 'Avr 2022 — Oct 2022', summary: 'Création d’une plateforme de logements abordables connectée à MyGuichet.', highlights: ['Développement de modules CRUD et d’API externes MyGuichet.', 'Tests unitaires et d’intégration sur plusieurs environnements.', 'Analyse des logs et correction des incidents de production.'], stack: ['Java 8', 'JPA', 'Vue.js', 'JUnit 5', 'GitLab', 'WebSphere'] },
+    { id: 'bnp-2021', company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', role: 'Développeur Java EE', period: 'Août 2021 — Avr 2022', summary: 'Évolution des outils de gestion de crédit internes et externes dans un contexte bancaire.', highlights: ['Maintenance corrective et modules de taux de crédit.', 'Amélioration des procédures par la revue de code.', 'Livraisons testées et automatisées avec Jenkins.'], stack: ['Java 8', 'JPA', 'GWT', 'Maven', 'Jenkins', 'JUnit 4', 'SonarQube'] },
+    { id: 'rne-2019', company: 'Think Tank Tunisie', client: 'Registre National des Entreprises', role: 'Développeur Full Stack', period: 'Juil 2019 — Août 2021', summary: 'Développement d’une plateforme nationale d’immatriculation des entreprises.', highlights: ['Création du module d’immatriculation et documentation des API.', 'Conception de l’architecture frontend responsive.', 'Tests unitaires et sécurisation des services avec JWT.'], stack: ['Java 8', 'Spring Boot', 'Spring Security', 'Angular 9', 'JWT', 'Swagger'] },
+  ],
+};
+
+export const copy = {
+  en: {
+    nav: ['About', 'Experience', 'Skills', 'Education'], eyebrow: 'Java EE · Full Stack · Luxembourg',
+    title: 'Engineering enterprise software that holds up.',
+    lead: 'I’m Chaouki Naili, a Java EE developer with 6+ years of experience building, integrating and maintaining business-critical platforms.',
+    view: 'View experience', download: 'Download CV', location: 'Based in Luxembourg',
+    metrics: [['6+', 'Years of experience'], ['5', 'Enterprise missions'], ['80%+', 'Code coverage achieved']],
+    profile: 'Profile', aboutTitle: 'Reliable systems. Clear collaboration. Measurable quality.',
+    about: 'My work sits where complex business rules meet dependable engineering. Across banking and public-sector platforms, I translate requirements into maintainable software, integrate external systems, protect data integrity and support production with care.',
+    principles: ['Enterprise delivery', 'Production ownership', 'Agile teamwork'],
+    selected: 'Selected experience', expTitle: 'Built in demanding environments.', expIntro: 'A track record across European banking, government services and national business infrastructure.',
+    toolkit: 'Technical toolkit', skillsTitle: 'From domain model to deployment.',
+    groups: [['Backend', 'Java 8–17|Java EE|Spring Boot|Spring Security|JPA / Hibernate|REST / OpenAPI'], ['Frontend', 'Angular|Vue.js|GWT|JSP|Responsive UI'], ['Quality', 'JUnit 4 / 5|Mockito|SonarQube|Integration testing|Code review'], ['Delivery & data', 'Jenkins|GitLab CI/CD|Maven|Oracle / SQL|Liquibase|WebSphere / JBoss']],
+    credentials: 'Credentials', credentialsTitle: 'Grounded in computer engineering.', certificate: 'Certification', education: 'Education',
+    items: [['2026', 'Certified Kubernetes Application Developer', 'Cloud Native Computing Foundation'], ['2020', 'Java 8 OCA Certification', 'Oracle'], ['2019', 'National Engineering Diploma in Computer Science', 'Faculty of Sciences of Tunis'], ['2016', 'Engineering School Entrance Examination', 'Preparatory Institute for Engineering Studies, Nabeul']],
+    footerTitle: 'Let’s build software people can rely on.', footerBody: 'Open to conversations about Java, full-stack and enterprise application opportunities.', back: 'Back to top', built: 'Designed and built with Angular', skip: 'Skip to content', homeLabel: 'Chaouki Naili, home', menuLabel: 'Toggle navigation', languageLabel: 'Choose language', profileLabel: 'Developer profile', careerLabel: 'Career overview', engineer: 'Engineer', since: 'since', proficiency: 'Professional working proficiency', next: 'Next chapter'
+  },
+  fr: {
+    nav: ['Profil', 'Expérience', 'Compétences', 'Formation'], eyebrow: 'Java EE · Full Stack · Luxembourg',
+    title: 'Concevoir des logiciels d’entreprise qui tiennent la route.',
+    lead: 'Je suis Chaouki Naili, développeur Java EE avec plus de 6 ans d’expérience dans la création, l’intégration et la maintenance de plateformes métiers critiques.',
+    view: 'Voir mon expérience', download: 'Télécharger le CV', location: 'Basé au Luxembourg',
+    metrics: [['6+', 'Années d’expérience'], ['5', 'Missions majeures'], ['80%+', 'Couverture de code']],
+    profile: 'Profil', aboutTitle: 'Systèmes fiables. Collaboration claire. Qualité mesurable.',
+    about: 'Mon travail se situe à la rencontre de règles métier complexes et d’une ingénierie fiable. Dans la banque et le secteur public, je transforme les besoins en logiciels maintenables, intègre des systèmes externes, protège l’intégrité des données et accompagne la production avec rigueur.',
+    principles: ['Livraison en entreprise', 'Suivi de production', 'Travail agile'],
+    selected: 'Expérience choisie', expTitle: 'Une expertise forgée sur le terrain.', expIntro: 'Un parcours au sein de la banque européenne, des services publics et de l’infrastructure nationale des entreprises.',
+    toolkit: 'Boîte à outils', skillsTitle: 'Du modèle métier au déploiement.',
+    groups: [['Backend', 'Java 8–17|Java EE|Spring Boot|Spring Security|JPA / Hibernate|REST / OpenAPI'], ['Frontend', 'Angular|Vue.js|GWT|JSP|Interfaces responsives'], ['Qualité', 'JUnit 4 / 5|Mockito|SonarQube|Tests d’intégration|Revue de code'], ['Livraison & données', 'Jenkins|GitLab CI/CD|Maven|Oracle / SQL|Liquibase|WebSphere / JBoss']],
+    credentials: 'Parcours', credentialsTitle: 'Une base solide en génie informatique.', certificate: 'Certification', education: 'Formation',
+    items: [['2026', 'Certified Kubernetes Application Developer', 'Cloud Native Computing Foundation'], ['2020', 'Certification Java 8 OCA', 'Oracle'], ['2019', 'Diplôme national d’ingénieur en génie informatique', 'Faculté des Sciences de Tunis'], ['2016', 'Concours d’admission aux écoles d’ingénieurs', 'Institut Préparatoire aux Études d’Ingénieurs de Nabeul']],
+    footerTitle: 'Construisons des logiciels sur lesquels compter.', footerBody: 'Disponible pour échanger autour d’opportunités Java, full stack et applications d’entreprise.', back: 'Retour en haut', built: 'Conçu et développé avec Angular', skip: 'Aller au contenu', homeLabel: 'Chaouki Naili, accueil', menuLabel: 'Ouvrir ou fermer la navigation', languageLabel: 'Choisir la langue', profileLabel: 'Profil du développeur', careerLabel: 'Aperçu de carrière', engineer: 'Ingénieur', since: 'depuis', proficiency: 'Maîtrise professionnelle', next: 'Prochaine étape'
+  }
+};
+

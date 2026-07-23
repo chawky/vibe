@@ -1,0 +1,130 @@
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:10:4:
+[37m      10 │     [32m{ company: 'Davidson Luxembourg', client: 'European Investment[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:11:4:
+[37m      11 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministry of Economy',[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:12:4:
+[37m      12 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministry of Housing',[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:13:4:
+[37m      13 │     [32m{ company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', rol[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:14:4:
+[37m      14 │     [32m{ company: 'Think Tank Tunisia', client: 'National Business Re[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:17:4:
+[37m      17 │     [32m{ company: 'Davidson Luxembourg', client: 'Banque Européenne [37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:18:4:
+[37m      18 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministère de l’Éc[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:19:4:
+[37m      19 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministère du Logemen[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:20:4:
+[37m      20 │     [32m{ company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', rol[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.ts:21:4:
+[37m      21 │     [32m{ company: 'Think Tank Tunisie', client: 'Registre National de[37m...
+         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  'id' is declared here.
+
+    src/app/app.ts:6:23:
+[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
+        ╵                        [32m~~[0m
+
+[39m[22m
