@@ -20,7 +20,7 @@ export class App {
   protected readonly t = computed(() => copy[this.language()]);
   protected readonly jobs = computed(() => experiences[this.language()]);
   protected readonly cvUrl = computed(() =>
-    this.language() === 'en' ? 'chaouki-naili-en.docx' : 'chaouki-naili-fr.docx',
+    this.language() === 'en' ? 'EN-chaouki-naili.pdf' : 'FR-chaouki-naili.pdf',
   );
 
   protected setLanguage(language: Language): void {

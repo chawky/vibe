@@ -50,7 +50,7 @@ describe('App', () => {
     const page = fixture.nativeElement as HTMLElement;
 
     expect(Array.from(page.querySelectorAll<HTMLAnchorElement>('a[download]')).every(
-      (link) => link.getAttribute('href') === 'chaouki-naili-en.docx',
+      (link) => link.getAttribute('href') === 'EN-chaouki-naili.pdf',
     )).toBeTrue();
 
     const frenchButton = Array.from(page.querySelectorAll('button')).find(
@@ -60,7 +60,7 @@ describe('App', () => {
     fixture.detectChanges();
 
     expect(Array.from(page.querySelectorAll<HTMLAnchorElement>('a[download]')).every(
-      (link) => link.getAttribute('href') === 'chaouki-naili-fr.docx',
+      (link) => link.getAttribute('href') === 'FR-chaouki-naili.pdf',
     )).toBeTrue();
   });
 

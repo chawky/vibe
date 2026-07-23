@@ -75,3 +75,92 @@ footer { padding:96px 0 24px; background:var(--footer); color:var(--footer-text)
 @media(max-width:900px){.nav-links{position:absolute;display:none;top:63px;left:0;right:0;flex-direction:column;align-items:stretch;padding:16px 24px 24px;background:var(--bg);border-bottom:1px solid var(--border)}.nav-links.is-open{display:flex}.language-switcher{margin-left:auto}.menu-button{display:block;margin-left:0}.hero-grid{grid-template-columns:1fr;gap:12px;padding-top:80px}.hero-card{min-height:340px;max-width:600px}.dot-field{left:30%;width:70%}.two-column,.credentials-grid{grid-template-columns:1fr;gap:40px}.skills-grid{grid-template-columns:repeat(2,1fr)}.experience-card{grid-template-columns:40px 1fr}.experience-detail{grid-column:2}.section{padding:72px 0}}
 @media(max-width:600px){.container{width:min(100% - 32px,1280px)}.brand>span:last-child{display:none}.hero-grid{min-height:auto;padding:72px 0 44px}.hero-actions{align-items:stretch;flex-direction:column}.button{width:100%}.hero-card{min-height:300px}.profile-stamp{right:-12px;width:104px;height:104px}.profile-stamp>span{font-size:20px}.metrics{grid-template-columns:1fr}.metric{padding:18px 8px;border-right:0;border-bottom:1px solid var(--border)}.section-intro{grid-template-columns:1fr;gap:20px;margin-bottom:40px}.experience-card{grid-template-columns:28px 1fr;gap:16px;padding:32px 4px}.skills-grid{grid-template-columns:1fr}.skill-card{min-height:0}.skill-icon{margin-bottom:28px}.footer-bottom{grid-template-columns:1fr;gap:20px}.footer-bottom p,.footer-bottom>a:last-child{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Compact editorial refinement */
+.site-header { height:60px; }
+.nav-shell { gap:20px; }
+.brand { font-size:15px; }
+.nav-links a { font-size:15px; }
+.hero { padding-top:60px; }
+.dot-field { inset:60px 0 auto 50%; height:470px; }
+.hero-grid { min-height:520px; grid-template-columns:1.1fr .9fr; gap:48px; padding-top:44px; padding-bottom:36px; }
+.eyebrow { margin-bottom:12px; font-size:12px; }
+h1 { font-size:clamp(52px,5.5vw,76px); }
+h2 { font-size:clamp(38px,3.8vw,54px); }
+.hero-lead { margin-top:20px; font-size:19px; line-height:1.55; }
+.hero-actions { margin-top:24px; }
+.button { min-height:46px; padding-inline:22px; font-size:15px; }
+.location { margin-top:18px; font-size:14px; }
+.hero-card { min-height:310px; }
+pre { padding:28px 26px; font-size:13px; line-height:1.8; }
+.profile-stamp { right:-12px; bottom:-2px; width:112px; height:112px; }
+.profile-stamp>span { font-size:22px; }
+.metrics .metric { padding:18px 24px; }
+.metric strong { font-size:30px; }
+.metric span { font-size:14px; }
+.section { padding:64px 0; }
+.two-column { gap:56px; }
+.about-body>p { margin:20px 0 28px; font-size:18px; line-height:1.65; }
+.principles div { padding:13px 0; font-size:15px; }
+.section-intro { gap:40px; margin-bottom:32px; }
+.section-intro>p { font-size:16px; line-height:1.6; }
+.experience-list { display:grid; gap:16px; border-top:0; }
+.experience-card { position:relative; display:grid; grid-template-columns:48px minmax(230px,.8fr) 1.25fr; gap:24px; padding:28px; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:12px; transition:transform .2s,box-shadow .2s,border-color .2s; }
+.experience-card:first-child { border-width:2px; }
+.experience-card:hover { transform:translateY(-2px); background:var(--surface); border-color:var(--muted); box-shadow:0 8px 30px rgba(0,0,0,.08); }
+.experience-number { display:grid; place-items:center; width:40px; height:40px; color:var(--on-solid); background:var(--solid); border-radius:8px; font-size:12px; }
+.experience-meta { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; }
+.period { margin:0; font-size:12px; }
+.current-badge { display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px; color:#087c57; background:rgba(16,185,129,.12); font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
+.experience-heading h3 { font-size:28px; line-height:1.1; }
+.role { margin-top:9px; color:var(--text); font-size:15px; font-weight:500; }
+.role span { color:var(--muted); }
+.experience-detail .summary { margin-bottom:16px; font-size:17px; font-weight:500; line-height:1.5; }
+.experience-detail li { margin:8px 0; font-size:15px; line-height:1.45; }
+.tags { margin-top:18px; }
+.tags span { padding:6px 10px; font-size:12px; }
+.skills-grid { gap:16px; }
+.skill-card { min-height:260px; padding:24px; }
+.skill-icon { margin-bottom:24px; }
+.skill-card h3 { font-size:22px; }
+.skill-card ul { margin-top:16px; }
+.skill-card li { padding:6px 0; font-size:15px; }
+.credentials-grid { gap:56px; }
+.language-note { margin-top:32px; }
+.language-note p { font-size:14px; }
+.credential-list article { padding:20px 0; }
+.credential-list h3 { font-size:20px; }
+.credential-list article p { font-size:14px; }
+footer { padding:64px 0 20px; }
+.footer-callout { margin-bottom:56px; }
+.footer-callout>p:not(.eyebrow) { margin:18px 0 24px; font-size:17px; }
+.footer-bottom { font-size:12px; }
+
+@media(max-width:900px) {
+  .hero-grid { gap:12px; padding-top:48px; }
+  .hero-card { min-height:280px; }
+  .section { padding:54px 0; }
+  .two-column,.credentials-grid { gap:32px; }
+  .experience-card { grid-template-columns:48px 1fr; padding:24px; }
+  .experience-detail { grid-column:2; }
+}
+
+@media(max-width:600px) {
+  h1 { font-size:44px; }
+  h2 { font-size:36px; }
+  .hero-grid { padding:40px 0 28px; }
+  .hero-lead { font-size:17px; }
+  .hero-card { min-height:250px; }
+  pre { padding:20px 16px; font-size:12px; }
+  .profile-stamp { width:96px; height:96px; }
+  .metrics .metric { padding:14px 4px; }
+  .section { padding:44px 0; }
+  .experience-card { display:block; padding:22px; }
+  .experience-number { position:absolute; top:20px; right:20px; width:36px; height:36px; }
+  .experience-meta { padding-right:48px; }
+  .experience-heading h3 { padding-right:36px; font-size:25px; }
+  .experience-detail { margin-top:20px; }
+  .skill-card { padding:22px; }
+  footer { padding-top:48px; }
+  .footer-callout { margin-bottom:40px; }
+}
