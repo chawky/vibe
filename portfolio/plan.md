@@ -248,7 +248,31 @@ The tests cover:
 9. Test desktop, tablet, mobile, light mode, and dark mode after visual changes.
 10. Run lint, tests, and production build before declaring work complete.
 
-## 13. Safe future improvements
+## 13. Vercel deployment
+
+`vercel.json` is committed at the Angular project root and defines the complete deployment contract:
+
+```json
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/portfolio/browser"
+}
+```
+
+`npm run build` must be used instead of calling `ng build` directly. npm scripts automatically resolve the locally installed Angular CLI from `node_modules/.bin`; Vercel does not require a global Angular CLI installation.
+
+Vercel project settings:
+
+- If `package.json`, `angular.json`, and `vercel.json` appear at the GitHub repository root, leave Root Directory blank.
+- If GitHub contains a top-level `portfolio/` directory containing those files, set Root Directory to `portfolio`.
+- The settings encoded in `vercel.json` should be allowed to override any older dashboard Build Command or Output Directory values.
+- Do not set the Build Command to `ng build`.
+
+The production build directory is `dist/portfolio/browser`, not `dist` and not `dist/portfolio`.
+
+## 14. Safe future improvements
 
 These are not current defects; implement only when the owner requests them:
 
@@ -258,7 +282,7 @@ These are not current defects; implement only when the owner requests them:
 - Split the single template into presentational components if future features make it substantially larger.
 - Add end-to-end deployment tests after a hosting platform is chosen.
 
-## 14. Completion checklist
+## 15. Completion checklist
 
 - [x] Angular project isolated in `portfolio`
 - [x] Genesis visual tokens implemented
