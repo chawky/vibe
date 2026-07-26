@@ -1,0 +1,91 @@
+@if (!isOpen()) {
+  <button
+    #launcher
+    class='assistant-launcher'
+    type='button'
+    aria-haspopup='dialog'
+    aria-expanded='false'
+    (click)='openAssistant()'
+  >
+    <svg aria-hidden='true' viewBox='0 0 24 24'>
+      <path d='M5 5.75h14v10.5H9.5L5 19.5V5.75Z'></path>
+      <path d='M8.5 9.25h7M8.5 12.75h4.5'></path>
+    </svg>
+    <span>{{ t().launcher }}</span>
+  </button>
+} @else {
+  <section
+    class='assistant-panel'
+    role='dialog'
+    aria-modal='false'
+    aria-labelledby='assistant-title'
+    (keydown.escape)='closeAssistant()'
+  >
+    <header class='assistant-header'>
+      <div>
+        <h2 id='assistant-title'>{{ t().title }}</h2>
+        <p><span aria-hidden='true'></span>{{ t().status }}</p>
+      </div>
+      <button
+        class='assistant-close'
+        type='button'
+        [attr.aria-label]='t().close'
+        (click)='closeAssistant()'
+      >
+        <span aria-hidden='true'>&times;</span>
+      </button>
+    </header>
+    <div class='assistant-transcript' role='log' aria-live='polite' aria-relevant='additions'>
+      <article class='message assistant-message'>
+        <span class='message-author'>CN</span>
+        <p>{{ t().greeting }}</p>
+      </article>
+
+      @for (message of messages(); track message.id) {
+        <article
+          class='message'
+          [class.assistant-message]='message.role === assistantRole'
+          [class.user-message]='message.role === userRole'
+        >
+          <span class='message-author'>
+            @if (message.role === 'assistant') {
+              CN
+            } @else {
+              {{ t().userLabel }}
+            }
+          </span>
+          <p>{{ message.text }}</p>
+        </article>
+      }
+
+      @if (messages().length === 0) {
+        <div class='assistant-suggestions'>
+          <p>{{ t().suggestionsLabel }}</p>
+          @for (suggestion of t().suggestions; track suggestion) {
+            <button type='button' (click)='askSuggestion(suggestion)'>
+              {{ suggestion }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <form class='assistant-form' (submit)='submitQuestion($event)'>
+      <label for='assistant-question'>{{ t().inputLabel }}</label>
+      <div>
+        <input
+          #questionField
+          id='assistant-question'
+          type='text'
+          maxlength='240'
+          autocomplete='off'
+          [placeholder]='t().placeholder'
+          [value]='question()'
+          (input)='updateQuestion($event)'
+        />
+        <button type='submit' [disabled]='!canSend()'>{{ t().send }}</button>
+      </div>
+      <p>{{ t().localNote }}</p>
+    </form>
+  </section>
+}

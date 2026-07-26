@@ -1,11 +1,12 @@
 import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { PortfolioAssistant } from './assistant/portfolio-assistant';
 import { copy, experiences, Language } from './portfolio.data';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [PortfolioAssistant],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

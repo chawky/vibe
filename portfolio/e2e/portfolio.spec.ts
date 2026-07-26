@@ -35,6 +35,37 @@ test('switches the portfolio and CV to French', async ({ page }) => {
     'href',
     'FR-chaouki-naili.pdf',
   );
+  await expect(page.getByRole('button', { name: 'Questionner sur Chaouki' })).toBeVisible();
+});
+
+test('answers portfolio questions locally without an AI service', async ({ page }) => {
+  const remoteAiRequests: string[] = [];
+  page.on('request', (request) => {
+    if (/openai|anthropic|gemini/i.test(request.url())) {
+      remoteAiRequests.push(request.url());
+    }
+  });
+
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Ask about Chaouki' }).click();
+
+  const assistant = page.getByRole('dialog', { name: 'Portfolio assistant' });
+  await expect(assistant).toBeVisible();
+  await expect(assistant).toContainText('No AI service is used');
+  await page.getByLabel('Your question').fill('What is Chaouki’s current role?');
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await expect(assistant.locator('.assistant-message').last()).toContainText(
+    'European Investment Bank',
+  );
+
+  const panel = await assistant.boundingBox();
+  const viewport = page.viewportSize();
+  expect(panel).not.toBeNull();
+  expect(panel?.x ?? -1).toBeGreaterThanOrEqual(0);
+  expect(panel?.y ?? -1).toBeGreaterThanOrEqual(0);
+  expect((panel?.x ?? 0) + (panel?.width ?? 0)).toBeLessThanOrEqual(viewport?.width ?? 0);
+  expect((panel?.y ?? 0) + (panel?.height ?? 0)).toBeLessThanOrEqual(viewport?.height ?? 0);
+  expect(remoteAiRequests).toEqual([]);
 });
 
 test('provides an accessible mobile navigation', async ({ page, isMobile }) => {

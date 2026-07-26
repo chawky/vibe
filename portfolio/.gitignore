@@ -45,3 +45,7 @@ Thumbs.db
 # Playwright
 /playwright-report/
 /test-results/
+
+# Local development server output
+/server.out.log
+/server.err.log

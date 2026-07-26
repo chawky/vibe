@@ -1,10 +1,10 @@
 # Portfolio Development Plan and Final State
 
-Last updated: 23 July 2026
+Last updated: 26 July 2026
 
 ## 1. Project objective
 
-This project is Chaouki Naili's bilingual professional portfolio. It presents his Java EE and Full Stack experience in Luxembourg and allows visitors to download the English or French CV that matches the active site language.
+This project is Chaouki Naili's bilingual professional portfolio. It presents his Java EE and Full Stack experience in Luxembourg, allows visitors to download the English or French CV that matches the active site language, and includes a zero-cost local assistant for portfolio questions.
 
 The implementation must remain faithful to `../genesis-DESIGN.md`: editorial typography, restrained elevation, a 4px spacing system, indigo reserved for interactive states, neutral gallery-like surfaces, 6px controls, 12px cards, and the dot grid as the only decorative background treatment.
 
@@ -19,6 +19,7 @@ The page is a compact single-page portfolio with these sections:
 5. Skills section with Backend, Frontend, Quality, and Delivery/Data groups.
 6. Credentials section with certifications, education, and language proficiency.
 7. Compact footer with a localized CV download action.
+8. Floating bilingual portfolio assistant that answers questions about skills, experience, credentials, location, languages, availability, and CV access without a backend or external AI service.
 
 The density revision deliberately reduces unused vertical space while increasing important text sizes:
 
@@ -39,6 +40,7 @@ The site supports light and dark color schemes through `prefers-color-scheme` an
 - TypeScript 5.9 in strict mode
 - Angular signals and computed values for language-driven state
 - `ChangeDetectionStrategy.OnPush`
+- Deterministic, browser-only portfolio question matching
 - Plain CSS using Genesis design tokens
 - Jasmine and Karma with Chrome Headless
 - Angular ESLint
@@ -67,7 +69,15 @@ portfolio/
 |       |-- app.css                 # Component layout and responsive visual system
 |       |-- app.spec.ts             # Five browser-level component tests
 |       |-- app.config.ts           # Error listener and coalesced zone configuration
-|       `-- portfolio.data.ts       # English/French content and experience records
+|       |-- portfolio.data.ts       # English/French content and experience records
+|       `-- assistant/
+|           |-- assistant.data.ts                    # Localized assistant interface text
+|           |-- portfolio-assistant.engine.ts        # Pure local intent and answer engine
+|           |-- portfolio-assistant.ts               # Assistant component state
+|           |-- portfolio-assistant.html             # Accessible dialog and chat form
+|           |-- portfolio-assistant.css              # Responsive assistant presentation
+|           |-- portfolio-assistant.engine.spec.ts   # Matching and answer tests
+|           `-- portfolio-assistant.spec.ts          # Component interaction tests
 `-- dist/portfolio/browser/         # Production output after `npm run build`
 ```
 
@@ -112,6 +122,8 @@ Do not add duplicate CV files to `public`; that creates two competing sources.
 `setLanguage()` updates the visible language, closes the mobile menu, changes `<html lang>`, and updates the title, description, Open Graph title/description, and Open Graph locale.
 
 All portfolio content lives in `portfolio.data.ts`, separated from component behavior. Each experience has a stable ID used by Angular tracking. The two languages use matching experience IDs so the DOM can update efficiently during a language switch.
+
+The portfolio assistant is a separate standalone component. Its pure engine normalizes questions, matches complete English and French keywords to a small set of supported topics, and builds answers from the existing portfolio data. It makes no HTTP requests, stores no visitor data, requires no API key, and has no usage cost. Unknown questions receive a clear list of supported topics instead of fabricated information.
 
 ## 7. Design system implementation
 
@@ -215,16 +227,18 @@ npm start
 npm run lint
 npm test -- --watch=false --browsers=ChromeHeadless
 npm run build
+npm run test:e2e
 ```
 
-Final validation on 23 July 2026:
+Final validation on 26 July 2026:
 
 - Angular ESLint: passed
 - Application TypeScript check: passed
 - Test TypeScript check: passed
-- Chrome Headless: 5/5 tests passed
+- Chrome Headless: 16/16 tests passed
+- Playwright desktop/mobile: 11 passed, 1 expected desktop skip
 - Production build: passed
-- Production bundle: approximately 193 KB raw / 56 KB estimated transfer
+- Production bundle: approximately 222 KB raw / 62 KB estimated transfer
 - English and French source PDFs copied unchanged into production output
 
 The tests cover:
@@ -295,5 +309,7 @@ These are not current defects; implement only when the owner requests them:
 - [x] Dark mode implemented
 - [x] SEO and structured data implemented
 - [x] Accessibility states implemented
+- [x] Zero-cost bilingual portfolio assistant implemented
+- [x] Assistant confirmed to make no remote AI requests
 - [x] Tests, lint, type checks, and production build passing
 - [x] Handoff documentation completed
