@@ -1,52 +1,256 @@
 <a class="skip-link" href="#main">{{ t().skip }}</a>
+
 <header class="site-header">
   <div class="container nav-shell">
-    <a class="brand" href="#top" [attr.aria-label]="t().homeLabel" (click)="closeMenu()"><span class="brand-mark">CN</span><span>Chaouki Naili</span></a>
-    <nav id="primary-navigation" class="nav-links" [class.is-open]="menuOpen()" [attr.aria-label]="t().menuLabel">
-      <a href="#about" (click)="closeMenu()">{{ t().nav[0] }}</a><a href="#experience" (click)="closeMenu()">{{ t().nav[1] }}</a><a href="#skills" (click)="closeMenu()">{{ t().nav[2] }}</a><a href="#education" (click)="closeMenu()">{{ t().nav[3] }}</a>
+    <a class="brand" href="#top" [attr.aria-label]="t().homeLabel" (click)="closeMenu()">
+      <span class="brand-mark">CN</span>
+      <span>Chaouki Naili</span>
+    </a>
+
+    <nav
+      id="primary-navigation"
+      class="nav-links"
+      [class.is-open]="menuOpen()"
+      [attr.aria-label]="t().menuLabel"
+    >
+      <a href="#about" (click)="closeMenu()">{{ t().nav[0] }}</a>
+      <a href="#skills" (click)="closeMenu()">{{ t().nav[2] }}</a>
+      <a href="#experience" (click)="closeMenu()">{{ t().nav[1] }}</a>
+      <a href="#education" (click)="closeMenu()">{{ t().nav[3] }}</a>
     </nav>
-    <div class="language-switcher" [attr.aria-label]="t().languageLabel"><button type="button" [class.active]="language() === 'en'" [attr.aria-pressed]="language() === 'en'" (click)="setLanguage('en')">EN</button><span aria-hidden="true">/</span><button type="button" [class.active]="language() === 'fr'" [attr.aria-pressed]="language() === 'fr'" (click)="setLanguage('fr')">FR</button></div>
-    <button class="menu-button" type="button" [attr.aria-label]="t().menuLabel" aria-controls="primary-navigation" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()"><span></span><span></span></button>
+
+    <div class="language-switcher" [attr.aria-label]="t().languageLabel">
+      <button
+        type="button"
+        [class.active]="language() === 'en'"
+        [attr.aria-pressed]="language() === 'en'"
+        (click)="setLanguage('en')"
+      >
+        EN
+      </button>
+      <span aria-hidden="true">/</span>
+      <button
+        type="button"
+        [class.active]="language() === 'fr'"
+        [attr.aria-pressed]="language() === 'fr'"
+        (click)="setLanguage('fr')"
+      >
+        FR
+      </button>
+    </div>
+
+    <button
+      class="menu-button"
+      type="button"
+      [attr.aria-label]="t().menuLabel"
+      aria-controls="primary-navigation"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="dot-field" aria-hidden="true"></div>
+    
+
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span>{{ t().eyebrow }}</p>
-        <h1>{{ t().title }}</h1><p class="hero-lead">{{ t().lead }}</p>
-        <div class="hero-actions"><a class="button primary" href="#experience">{{ t().view }} <span>→</span></a><a class="button secondary" [href]="cvUrl()" download rel="noopener noreferrer"><span>↓</span> {{ t().download }}</a></div>
-        <p class="location"><span>◆</span>{{ t().location }}</p>
+        <h1>{{ t().title }}</h1>
+        <p class="hero-lead">{{ t().lead }}</p>
+
+        <ul class="hero-stack" [attr.aria-label]="t().toolkit">
+          @for (skill of featuredSkills(); track skill) {
+            <li>{{ skill }}</li>
+          }
+        </ul>
+
+        <div class="hero-actions">
+          <a class="button primary" href="#experience">
+            {{ t().view }} <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            class="button secondary"
+            [href]="cvUrl()"
+            download
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">&darr;</span> {{ t().download }}
+          </a>
+        </div>
+
+        <p class="location"><span aria-hidden="true"></span>{{ t().location }}</p>
       </div>
-      <div class="hero-card" [attr.aria-label]="t().profileLabel">
-        <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>profile.java</span></div><pre><code><span class="code-muted">public final class</span> <span class="code-accent">Chaouki</span> {{ '{' }}
-  <span class="code-muted">String focus =</span> <span class="code-string">"reliable systems"</span>;
-  <span class="code-muted">String[] strengths =</span> {{ '{' }}
-    <span class="code-string">"Java EE"</span>,
-    <span class="code-string">"Full Stack"</span>,
-    <span class="code-string">"CI/CD"</span>
-  {{ '}' }};
-{{ '}' }}</code></pre></div>
-        <div class="profile-stamp"><span>CN</span><p>{{ t().engineer }}<br>{{ t().since }} 2019</p></div>
-      </div>
+
+      <aside class="expertise-panel" [attr.aria-label]="t().profileLabel">
+        <div class="expertise-panel-header">
+          <p><span class="status-dot"></span>{{ t().profile }}</p>
+          <span>{{ t().engineer }}</span>
+        </div>
+
+        <p class="expertise-panel-title">{{ t().skillsTitle }}</p>
+
+        <div class="expertise-groups">
+          @for (group of t().groups; track $index) {
+            <div class="expertise-group">
+              <h2>{{ group[0] }}</h2>
+              <p>{{ preview(group[1]) }}</p>
+            </div>
+          }
+        </div>
+
+        <div class="expertise-panel-footer">
+          <span>{{ t().current }}</span>
+          <span>{{ t().location }}</span>
+        </div>
+      </aside>
     </div>
-    <div class="container metrics" [attr.aria-label]="t().careerLabel">@for (metric of t().metrics; track $index) { <div class="metric"><strong>{{ metric[0] }}</strong><span>{{ metric[1] }}</span></div> }</div>
+
+    <div class="container metrics" [attr.aria-label]="t().careerLabel">
+      @for (metric of t().metrics; track $index) {
+        <div class="metric">
+          <strong>{{ metric[0] }}</strong>
+          <span>{{ metric[1] }}</span>
+        </div>
+      }
+    </div>
   </section>
 
-  <section class="section about" id="about"><div class="container two-column"><div><p class="eyebrow">{{ t().profile }}</p><h2>{{ t().aboutTitle }}</h2></div><div class="about-body"><p>{{ t().about }}</p><div class="principles">@for (principle of t().principles; track $index; let i = $index) { <div><span>0{{ i + 1 }}</span>{{ principle }}</div> }</div></div></div></section>
+  <section class="section about" id="about">
+    <div class="container two-column">
+      <div>
+        <p class="eyebrow">{{ t().profile }}</p>
+        <h2>{{ t().aboutTitle }}</h2>
+      </div>
+      <div class="about-body">
+        <p>{{ t().about }}</p>
+        <div class="principles">
+          @for (principle of t().principles; track $index) {
+            <div>{{ principle }}</div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <section class="section experience-section" id="experience"><div class="container">
-    <div class="section-intro"><div><p class="eyebrow">{{ t().selected }}</p><h2>{{ t().expTitle }}</h2></div><p>{{ t().expIntro }}</p></div>
-    <div class="experience-list">@for (job of jobs(); track job.id; let i = $index) {
-      <article class="experience-card"><div class="experience-number">0{{ i + 1 }}</div><div class="experience-heading"><div class="experience-meta"><p class="period">{{ job.period }}</p>@if (i === 0) { <span class="current-badge">{{ t().current }}</span> }</div><h3>{{ job.client }}</h3><p class="role">{{ job.role }} <span aria-hidden="true">·</span> {{ job.company }}</p></div><div class="experience-detail"><p class="summary">{{ job.summary }}</p><ul>@for (highlight of job.highlights; track $index) { <li>{{ highlight }}</li> }</ul><div class="tags">@for (technology of job.stack; track $index) { <span>{{ technology }}</span> }</div></div></article>
-    }</div>
-  </div></section>
+  <section class="section skills-section" id="skills">
+    <div class="container">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">{{ t().toolkit }}</p>
+          <h2>{{ t().skillsTitle }}</h2>
+        </div>
+      </div>
 
-  <section class="section skills-section" id="skills"><div class="container"><div class="section-intro"><div><p class="eyebrow">{{ t().toolkit }}</p><h2>{{ t().skillsTitle }}</h2></div></div><div class="skills-grid">@for (group of t().groups; track $index; let i = $index) { <article class="skill-card"><div class="skill-icon">{{ i === 0 ? '{;}' : i === 1 ? 'UI' : i === 2 ? '✓' : '→' }}</div><h3>{{ group[0] }}</h3><ul>@for (item of list(group[1]); track $index) { <li>{{ item }}</li> }</ul></article> }</div></div></section>
+      <div class="skills-grid">
+        @for (group of t().groups; track $index) {
+          <article class="skill-group">
+            <h3>{{ group[0] }}</h3>
+            <ul>
+              @for (item of list(group[1]); track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
 
-  <section class="section credentials-section" id="education"><div class="container credentials-grid"><div class="credentials-heading"><p class="eyebrow">{{ t().credentials }}</p><h2>{{ t().credentialsTitle }}</h2><div class="language-note"><span>FR</span><span>EN</span><p>{{ t().proficiency }}</p></div></div><div class="credential-list">@for (item of t().items; track $index; let i = $index) { <article><time>{{ item[0] }}</time><div><p class="credential-type">{{ i < 2 ? t().certificate : t().education }}</p><h3>{{ item[1] }}</h3><p>{{ item[2] }}</p></div></article> }</div></div></section>
+  <section class="section experience-section" id="experience">
+    <div class="container">
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">{{ t().selected }}</p>
+          <h2>{{ t().expTitle }}</h2>
+        </div>
+        <p>{{ t().expIntro }}</p>
+      </div>
+
+      <div class="experience-list">
+        @for (job of jobs(); track job.id; let i = $index) {
+          <article class="experience-card">
+            <div class="experience-heading">
+              <div class="experience-meta">
+                <p class="period">{{ job.period }}</p>
+                @if (i === 0) {
+                  <span class="current-badge">{{ t().current }}</span>
+                }
+              </div>
+              <h3>{{ job.client }}</h3>
+              <p class="role">
+                {{ job.role }} <span aria-hidden="true">&middot;</span> {{ job.company }}
+              </p>
+            </div>
+            <div class="experience-detail">
+              <p class="summary">{{ job.summary }}</p>
+              <ul>
+                @for (highlight of job.highlights; track $index) {
+                  <li>{{ highlight }}</li>
+                }
+              </ul>
+              <div class="tags">
+                @for (technology of job.stack; track $index) {
+                  <span>{{ technology }}</span>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section credentials-section" id="education">
+    <div class="container credentials-grid">
+      <div class="credentials-heading">
+        <p class="eyebrow">{{ t().credentials }}</p>
+        <h2>{{ t().credentialsTitle }}</h2>
+        <div class="language-note">
+          <span>FR</span>
+          <span>EN</span>
+          <p>{{ t().proficiency }}</p>
+        </div>
+      </div>
+
+      <div class="credential-list">
+        @for (item of t().items; track $index; let i = $index) {
+          <article>
+            <time>{{ item[0] }}</time>
+            <div>
+              <p class="credential-type">{{ i < 2 ? t().certificate : t().education }}</p>
+              <h3>{{ item[1] }}</h3>
+              <p>{{ item[2] }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="container"><div class="footer-callout"><p class="eyebrow">{{ t().next }}</p><h2>{{ t().footerTitle }}</h2><p>{{ t().footerBody }}</p><a class="button primary" [href]="cvUrl()" download rel="noopener noreferrer">{{ t().download }}</a></div><div class="footer-bottom"><a class="brand" href="#top"><span class="brand-mark">CN</span><span>Chaouki Naili</span></a><p>© 2026 Chaouki Naili · {{ t().built }}</p><a href="#top">{{ t().back }} ↑</a></div></div></footer>
+<footer>
+  <div class="container">
+    <div class="footer-callout">
+      <p class="eyebrow">{{ t().next }}</p>
+      <h2>{{ t().footerTitle }}</h2>
+      <p>{{ t().footerBody }}</p>
+      <a class="button primary" [href]="cvUrl()" download rel="noopener noreferrer">
+        {{ t().download }}
+      </a>
+    </div>
+
+    <div class="footer-bottom">
+      <a class="brand" href="#top">
+        <span class="brand-mark">CN</span>
+        <span>Chaouki Naili</span>
+      </a>
+      <p>&copy; 2026 Chaouki Naili &middot; {{ t().built }}</p>
+      <a href="#top">{{ t().back }} <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </div>
+</footer>

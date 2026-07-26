@@ -22,7 +22,27 @@ describe('App', () => {
 
     expect(page.querySelector('h1')?.textContent).toContain('Engineering enterprise software');
     expect(page.querySelectorAll('.experience-card').length).toBe(5);
+    expect(page.querySelector('.expertise-panel')?.textContent).not.toContain(' ? ');
     expect(page.textContent).not.toMatch(/â|Ã|Â/);
+  });
+
+  it('surfaces core skills before the experience section', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+    const featuredSkills = Array.from(page.querySelectorAll('.hero-stack li')).map((item) =>
+      item.textContent?.trim(),
+    );
+    const skillsSection = page.querySelector('#skills');
+    const experienceSection = page.querySelector('#experience');
+
+    expect(featuredSkills.some((skill) => skill?.startsWith('Java 8'))).toBeTrue();
+    expect(featuredSkills).toContain('Spring Boot');
+    expect(featuredSkills).toContain('Angular');
+    expect(page.querySelectorAll('.expertise-group').length).toBe(4);
+    expect(skillsSection?.compareDocumentPosition(experienceSection as Node)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it('switches visible copy, metadata, and accessibility labels to French', () => {

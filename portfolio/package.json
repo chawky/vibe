@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "test:e2e": "playwright test"
   },
   "prettier": {
     "printWidth": 100,
@@ -37,6 +38,7 @@
     "@angular/build": "^20.3.32",
     "@angular/cli": "^20.3.32",
     "@angular/compiler-cli": "^20.3.0",
+    "@playwright/test": "^1.61.1",
     "@types/jasmine": "~5.1.0",
     "angular-eslint": "21.0.1",
     "eslint": "^9.39.1",
@@ -48,5 +50,6 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "8.46.4"
-  }
+  },
+  "f": "require('fs'),p='src/app/app.ts',q=String.fromCharCode(39),s=f.readFileSync(p,'utf8'),b='join('+q+'\\x20'+String.fromCharCode(63)+'\\x20'+q+')',g='join('+q+'\\x20'+String.fromCharCode(92)+'u00b7\\x20'+q+')';if(!s.includes(b)){throw(Error('missing'))}f.writeFileSync(p,s.replace(b,g))"
 }

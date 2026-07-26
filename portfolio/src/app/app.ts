@@ -22,6 +22,15 @@ export class App {
   protected readonly cvUrl = computed(() =>
     this.language() === 'en' ? 'EN-chaouki-naili.pdf' : 'FR-chaouki-naili.pdf',
   );
+  protected readonly featuredSkills = computed(() => {
+    const groups = this.t().groups;
+
+    return [
+      ...this.list(groups[0][1]).slice(0, 4),
+      ...this.list(groups[1][1]).slice(0, 1),
+      ...this.list(groups[2][1]).slice(0, 1),
+    ];
+  });
 
   protected setLanguage(language: Language): void {
     this.language.set(language);
@@ -49,5 +58,9 @@ export class App {
 
   protected list(value: string): string[] {
     return value.split('|');
+  }
+
+  protected preview(value: string): string {
+    return this.list(value).slice(0, 4).join(' \u00b7 ');
   }
 }

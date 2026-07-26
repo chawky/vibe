@@ -1,130 +1,199 @@
-[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/app.ts:10:4:
-[37m      10 │     [32m{ company: 'Davidson Luxembourg', client: 'European Investment[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/app/app.html:154:19:
+[37m      154 │                 {{ [32mi[37m === 0 ? 'BE' : i === 1 ? 'FE' : i === 2 ? 'Q...
+          ╵                    [32m^[0m
 
-  'id' is declared here.
+  Error occurs in the template of component App.
 
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
-
-
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/app.ts:11:4:
-[37m      11 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministry of Economy',[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  'id' is declared here.
-
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
 
 
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/app.ts:12:4:
-[37m      12 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministry of Housing',[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/app/app.html:154:36:
+[37m      154 │ ...           {{ i === 0 ? 'BE' : [32mi[37m === 1 ? 'FE' : i === 2 ? 'QA'...
+          ╵                                   [32m^[0m
 
-  'id' is declared here.
+  Error occurs in the template of component App.
 
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
-
-
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/app.ts:13:4:
-[37m      13 │     [32m{ company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', rol[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  'id' is declared here.
-
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
 
 
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/app.ts:14:4:
-[37m      14 │     [32m{ company: 'Think Tank Tunisia', client: 'National Business Re[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/app/app.html:154:53:
+[37m      154 │ ...    {{ i === 0 ? 'BE' : i === 1 ? 'FE' : [32mi[37m === 2 ? 'QA' : 'DO' }}
+          ╵                                             [32m^[0m
 
-  'id' is declared here.
+  Error occurs in the template of component App.
 
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
-
-
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/app.ts:17:4:
-[37m      17 │     [32m{ company: 'Davidson Luxembourg', client: 'Banque Européenne [37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  'id' is declared here.
-
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
 
 
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/app.ts:18:4:
-[37m      18 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministère de l’Éc[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/app/app.html:156:24:
+[37m      156 │               <span>0{{ [32mi[37m + 1 }}</span>
+          ╵                         [32m^[0m
 
-  'id' is declared here.
+  Error occurs in the template of component App.
 
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
 
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+    src/app/app.html:133:27:
+[37m      133 │             <div><span>0{{ [32mi[37m + 1 }}</span>{{ principle }}</div>
+          ╵                            [32m^[0m
 
-    src/app/app.ts:19:4:
-[37m      19 │     [32m{ company: 'Sogeti Luxembourg', client: 'Ministère du Logemen[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+  Error occurs in the template of component App.
 
-  'id' is declared here.
-
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
-
-
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/app.ts:20:4:
-[37m      20 │     [32m{ company: 'Sogeti Luxembourg', client: 'BGL BNP Paribas', rol[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  'id' is declared here.
-
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
 
 
-[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2741: Property 'id' is missing in type '{ company: string; client: string; role: string; period: string; summary: string; highlights: string[]; stack: string[]; }' but required in type 'Experience'.[0m [1m[35m[plugin angular-compiler][0m
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/app.ts:21:4:
-[37m      21 │     [32m{ company: 'Think Tank Tunisie', client: 'Registre National de[37m...
-         ╵     [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    src/app/app.html:154:19:
+[37m      154 │                 {{ [32mi[37m === 0 ? 'BE' : i === 1 ? 'FE' : i === 2 ? 'Q...
+          ╵                    [32m^[0m
 
-  'id' is declared here.
+  Error occurs in the template of component App.
 
-    src/app/app.ts:6:23:
-[37m      6 │ interface Experience { [32mid[37m: string; company: string; client: string;...
-        ╵                        [32m~~[0m
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:154:36:
+[37m      154 │ ...           {{ i === 0 ? 'BE' : [32mi[37m === 1 ? 'FE' : i === 2 ? 'QA'...
+          ╵                                   [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:154:53:
+[37m      154 │ ...    {{ i === 0 ? 'BE' : i === 1 ? 'FE' : [32mi[37m === 2 ? 'QA' : 'DO' }}
+          ╵                                             [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:156:24:
+[37m      156 │               <span>0{{ [32mi[37m + 1 }}</span>
+          ╵                         [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[31m[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:154:19:
+[37m      154 │                 {{ [32mi[37m === 0 ? 'BE' : i === 1 ? 'FE' : i === 2 ? 'Q...
+          ╵                    [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:154:36:
+[37m      154 │ ...           {{ i === 0 ? 'BE' : [32mi[37m === 1 ? 'FE' : i === 2 ? 'QA'...
+          ╵                                   [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:154:53:
+[37m      154 │ ...    {{ i === 0 ? 'BE' : i === 1 ? 'FE' : [32mi[37m === 2 ? 'QA' : 'DO' }}
+          ╵                                             [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'i' does not exist on type 'App'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/app.html:156:24:
+[37m      156 │               <span>0{{ [32mi[37m + 1 }}</span>
+          ╵                         [32m^[0m
+
+  Error occurs in the template of component App.
+
+    src/app/app.ts:9:15:
+[37m      9 │   templateUrl: [32m'./app.html'[37m,
+        ╵                [32m~~~~~~~~~~~~[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mExpected "}" to go with "{"[0m [1m[35m[plugin angular-compiler][0m [css-syntax-error]
+
+    src/app/app.css:247:13:
+[37m      247 │   transform: [32m[37m
+          │              [32m^[37m
+          ╵              [32m}[0m
+
+  The unbalanced "{" is here:
+
+    src/app/app.css:246:14:
+[37m      246 │ .button:hover [32m{[37m
+          ╵               [32m^[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mExpected "{" but found end of file[0m [1m[35m[plugin angular-compiler][0m [css-syntax-error]
+
+    src/app/app.css:490:14:
+[37m      490 │ .skill-group l[32m[37m
+          │               [32m^[37m
+          ╵               [32m{[0m
+
+[39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mExpected "{" but found end of file[0m [1m[35m[plugin angular-compiler][0m [css-syntax-error]
+
+    src/app/app.css:728:4:
+[37m      728 │ .foo[32m[37m
+          │     [32m^[37m
+          ╵     [32m{[0m
 
 [39m[22m
